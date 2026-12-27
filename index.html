@@ -253,7 +253,7 @@ body.view #lj,body.view #tw,body.view #rs2,body.view #pSet #lcb{display:none!imp
 #cdW .cdIn{width:100%;box-sizing:border-box;padding:2px;font-size:12px;margin:0}#cdW .chip{font-size:11px;padding:0 5px}
 </style></head><body>
 <div id="boot" style="background:#dc2626;color:#fff;padding:10px 18px;font-weight:600;font-size:14px">The script has not started. If this red bar stays on screen, the script part of Index.html did not run: the file may be incomplete (pasted only partly), or a browser extension is blocking it. [v7]</div>
-<div id="nav"><span class="brand">&#9638; Levis Loading Plan</span><div class="tabs"><button id="b1" class="on" onclick="go(1)">Dashboard</button><button id="b4" onclick="go(4)">Line Plan</button><button id="b5" onclick="go(5)">Ready Plan</button><button id="b6" onclick="go(6)">Analysis</button><button id="b8" onclick="go(8)">Pre-Activity</button><button id="b7" onclick="go(7)">Line Loading</button><button id="b2" onclick="go(2)">Upload</button></div><b id="st"></b><label id="sessW" title="H2 and H1 are completely separate plans">Session <select id="sess"><option value="Fall">H2</option><option value="Spring">H1</option></select></label><button id="adm" type="button" title="Admin login">&#128274; Admin</button><span style="color:#93c5fd;font-size:10px;margin:0 0 12px 10px">v5</span></div>
+<div id="nav"><span class="brand">&#9638; Levis Loading Plan</span><div class="tabs"><button id="b1" class="on" onclick="go(1)">Dashboard</button><button id="b4" onclick="go(4)">Line Plan</button><button id="b5" onclick="go(5)">Ready Plan</button><button id="b6" onclick="go(6)">Analysis</button><button id="b8" onclick="go(8)">Pre-Activity</button><button id="b7" onclick="go(7)">Line Loading</button><button id="b2" onclick="go(2)">Upload</button></div><b id="st"></b><label id="sessW" title="H2 and H1 are completely separate plans">Session <select id="sess"><option value="Fall">H2</option><option value="Spring">H1</option></select></label><button id="adm" type="button" title="Login">&#128274; Login</button><span style="color:#93c5fd;font-size:10px;margin:0 0 12px 10px">v5</span></div>
 <div id="pUp" style="display:none">
 <div class="uc uL">
 <div class="box"><h3><i class="n">1</i>CPR Plan</h3><input type="file" id="fp" accept=".xlsx,.xls,.csv"> <button onclick="load()">Load Plan</button> <button class="ok" onclick="dlTpl()" title="Download an empty Excel template for the CPR plan">&#11015; Download CPR Plan Template</button> <b id="upi" style="margin-left:12px"></b><br><br>
@@ -340,10 +340,10 @@ try { KEY = sessionStorage.getItem('llp_key') || ''; } catch (e) {}
   }, true);
 
   /* ---- Admin button + password box ---- */
-  ab.innerHTML = ADMIN ? '&#128275; Admin: ON (Log out)' : '&#128274; Admin';
+  ab.innerHTML = ADMIN ? '&#128275; Log out' : '&#128274; Login';
   ab.className = ADMIN ? 'on' : '';
   var bg = document.createElement('div'); bg.id = 'admBg';
-  bg.innerHTML = '<div id="admBx"><h3>Admin login</h3><p>Enter the admin password to edit the plan.</p>' +
+  bg.innerHTML = '<div id="admBx"><h3>Login</h3><p>Enter the password to edit the plan.</p>' +
     '<input type="password" id="admPw" placeholder="Password" autocomplete="current-password"><div id="admEr"></div>' +
     '<div class="r"><button type="button" class="sec" id="admNo">Cancel</button><button type="button" id="admGo">Login</button></div></div>';
   document.body.appendChild(bg);
@@ -2247,7 +2247,45 @@ var P=[
 'SVB2PXY7cGFJUHQ9RGF0ZS5ub3coKX1yZXModnx8cGFJUHZ8fCcnKX07c2V0VGltZW91dCgoKT0+ZmluKCcnKSwyNTAwKTsKdHJ5e2ZldGNoKCdodHRwczovL2FwaS5p',
 'cGlmeS5vcmc/Zm9ybWF0PWpzb24nKS50aGVuKHI9PnIuanNvbigpKS50aGVuKGo9PmZpbihTdHJpbmcoKGomJmouaXApfHwnJykpKS5jYXRjaCgoKT0+ZmluKCcnKSl9',
 'Y2F0Y2goZSl7ZmluKCcnKX19KTtyZXR1cm4gcGFJUHB9CmZ1bmN0aW9uIHBhRGV2KCl7cmV0dXJuIHBhSXAoKS50aGVuKGlwPT4oe2R2OnBhRGV2SWRHZXQoKSx1YTpw',
-'YVVBKCksaXA6aXB8fCcnfSkpfQo='
+'YVVBKCksaXA6aXB8fCcnfSkpfQoKLyogLS0tLSBub3RpZmljYXRpb24gYmVsbDogUHJlLUFjdGl2aXR5IGZvbGxvdy11cHMsIGZvciB2aWV3ZXJzIGFuZCBhZG1pbiAt',
+'LS0tICovCihmdW5jdGlvbigpewpjb25zdCBhYj0kKCdhZG0nKTtpZighYWJ8fCEkKCduYXYnKSlyZXR1cm47CmNvbnN0IGNzcz1kb2N1bWVudC5jcmVhdGVFbGVtZW50',
+'KCdzdHlsZScpOwpjc3MudGV4dENvbnRlbnQ9JyNudEJ7bWFyZ2luOjAgMCAxMnB4IDEycHg7cG9zaXRpb246cmVsYXRpdmU7YmFja2dyb3VuZDojZmZmO2NvbG9yOiMw',
+'ZjE3MmE7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzo2cHggMTJweDtmb250LXNpemU6MTVweDtib3gtc2hhZG93Om5vbmV9I250Q3twb3NpdGlvbjphYnNvbHV0ZTt0',
+'b3A6LTdweDtyaWdodDotN3B4O2JhY2tncm91bmQ6I2RjMjYyNjtjb2xvcjojZmZmO2JvcmRlci1yYWRpdXM6MTBweDtwYWRkaW5nOjAgNnB4O2ZvbnQtc2l6ZToxMXB4',
+'O2ZvbnQtd2VpZ2h0OjcwMDtsaW5lLWhlaWdodDoxN3B4O2Rpc3BsYXk6bm9uZX0jbnRQe3Bvc2l0aW9uOmZpeGVkO3JpZ2h0OjEwcHg7d2lkdGg6MzgwcHg7bWF4LXdp',
+'ZHRoOmNhbGMoMTAwdncgLSAyMHB4KTttYXgtaGVpZ2h0Ojcwdmg7b3ZlcmZsb3c6YXV0bztiYWNrZ3JvdW5kOiNmZmY7Y29sb3I6IzBmMTcyYTtib3JkZXI6MXB4IHNv',
+'bGlkICNjYmQ1ZTE7Ym9yZGVyLXJhZGl1czoxMHB4O2JveC1zaGFkb3c6MCAxOHB4IDQ1cHggcmdiYSgwLDAsMCwuMyk7ei1pbmRleDo5OTk4O2Rpc3BsYXk6bm9uZX0j',
+'bnRQIGg0e21hcmdpbjowO3BhZGRpbmc6MTBweCAxNHB4O2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNlMmU4ZjA7Zm9udC1zaXplOjE0cHh9Lm50SXtwYWRkaW5nOjlw',
+'eCAxNHB4O2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNmMWY1Zjk7Y3Vyc29yOnBvaW50ZXI7Zm9udC1zaXplOjEzcHh9Lm50STpob3ZlcntiYWNrZ3JvdW5kOiNmMWY1',
+'Zjl9Lm50SSBzbWFsbHtkaXNwbGF5OmJsb2NrO2NvbG9yOiM2NDc0OGI7bWFyZ2luLXRvcDoycHh9Lm50SS5vZCBzbWFsbHtjb2xvcjojZGMyNjI2O2ZvbnQtd2VpZ2h0',
+'OjcwMH0nOwpkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKGNzcyk7CmNvbnN0IGI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYnV0dG9uJyk7Yi5pZD0nbnRCJztiLnR5',
+'cGU9J2J1dHRvbic7Yi50aXRsZT0nTm90aWZpY2F0aW9ucyc7Yi5pbm5lckhUTUw9JyYjMTI4Mjc2OzxzcGFuIGlkPSJudEMiPjwvc3Bhbj4nOwphYi5wYXJlbnROb2Rl',
+'Lmluc2VydEJlZm9yZShiLGFiKTsKY29uc3QgYm94PWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO2JveC5pZD0nbnRQJztkb2N1bWVudC5ib2R5LmFwcGVuZENo',
+'aWxkKGJveCk7Ci8qIFtkYXlzIGJlZm9yZSwgd2hpY2ggZGF0ZSwgbWVzc2FnZSwgZG9uZSB3aGVuXSAqLwpjb25zdCBSVUxFUz1bClsxMCwnY21kJywnTmVlZCB0byBG',
+'b2xsb3d1cCBTaXplIHNldCBNYXRlcmlhbCBvZiAnLHI9PnIuYy5zc3x8KHIuc3MuZmFiJiZyLnNzLmFjYyksJ0NvbmZpcm0gTWF0ZXJpYWwgRGF0ZSddLApbMiwnY21k',
+'JywnTmVlZCB0byBSZWFkeSBUcmltcyBDYXJkIGZvciAnLHI9PnIuYy50YywnQ29uZmlybSBNYXRlcmlhbCBEYXRlJ10sCls3LCdscCcsJ05lZWQgdG8gRm9sbG93dXAg',
+'Q1RRIFNhbXBsZSBmb3IgJyxyPT5yLmMuY3RxLCdMaW5lIFBsYW4nXSwKWzUsJ2xwJywnTmVlZCB0byBGb2xsb3d1cCBQUCBDb21tZW50cyBmb3IgJyxyPT5yLmMucHAs',
+'J0xpbmUgUGxhbiddLApbMywnc3NkJywnTmVlZCB0byBGb2xsb3d1cCBTaXplIHNldCBTdWJtaXNzaW9uIGZvciAnLHI9PnIuYy5zcywnU2l6ZSBTZXQgU3VibWlzc2lv',
+'biddXTsKbGV0IGxpc3Q9W107CmZ1bmN0aW9uIGJ1aWxkKCl7CnRyeXtQU1Q9cGFTdGFydHMoKX1jYXRjaChlKXtQU1Q9e319CmNvbnN0IHRvZGF5PVAoaXNvKG5ldyBE',
+'YXRlKCkpKSxvdXQ9W107CihQQS5yb3dzfHxbXSkuZm9yRWFjaChyb3c9PnsKY29uc3Qgcj17Yzpyb3cuY3x8e30sc3M6cm93LnNzfHx7fX07bGV0IGxwPScnO3RyeXts',
+'cD1wYUxpbmUocm93KX1jYXRjaChlKXt9CmNvbnN0IGQ9e2NtZDpyb3cuY21kfHwnJyxscDpscCxzc2Q6bHA/d2RCYWNrKGxwLFBBX1NTREFZUyk6Jyd9Owpjb25zdCBw',
+'Yzk9cm93LmtpbmQ9PSdXYXNoJz9TdHJpbmcocm93LnNlbHx8KHJvdy5wYzlzfHxbXSlbMF18fCcnKTonJzsKUlVMRVMuZm9yRWFjaCgoW24sa2V5LG1zZyxkb25lLGxh',
+'YmVsXSk9PnsKaWYoIWRba2V5XXx8ZG9uZShyKSlyZXR1cm47CmNvbnN0IGxlZnQ9TWF0aC5yb3VuZCgoUChkW2tleV0pLXRvZGF5KS84NjRlNSk7CmlmKGxlZnQ+bily',
+'ZXR1cm47Cm91dC5wdXNoKHtsZWZ0LHN0eWxlOlN0cmluZyhyb3cuc3R5bGUpLHRleHQ6bXNnK3Jvdy5zdHlsZSsocGM5PycgKCcrcGM5KycpJzonJyksCnN1YjpsYWJl',
+'bCsnOiAnK2ZzaChkW2tleV0pKycgXHUwMGI3ICcrKGxlZnQ8MD8nT3ZlcmR1ZSBieSAnKygtbGVmdCkrJyBkYXknKyhsZWZ0PC0xPydzJzonJyk6bGVmdD09PTA/J1Rv',
+'ZGF5JzpsZWZ0KycgZGF5JysobGVmdD4xPydzJzonJykrJyBsZWZ0Jyl9KX0pfSk7Cmxpc3Q9b3V0LnNvcnQoKHgseSk9PngubGVmdC15LmxlZnQpOwpjb25zdCBjPSQo',
+'J250QycpO2MudGV4dENvbnRlbnQ9bGlzdC5sZW5ndGg+OTk/Jzk5Kyc6bGlzdC5sZW5ndGg7Yy5zdHlsZS5kaXNwbGF5PWxpc3QubGVuZ3RoPydibG9jayc6J25vbmUn',
+'Owp9CmZ1bmN0aW9uIGRyYXcoKXsKYm94LmlubmVySFRNTD0nPGg0Pk5vdGlmaWNhdGlvbnMgKCcrbGlzdC5sZW5ndGgrJyk8L2g0PicrKGxpc3QubGVuZ3RoP2xpc3Qu',
+'bWFwKCh4LGkpPT4nPGRpdiBjbGFzcz0ibnRJJysoeC5sZWZ0PDA/JyBvZCc6JycpKyciIGRhdGEtaT0iJytpKyciPicrRSh4LnRleHQpKyc8c21hbGw+JytFKHguc3Vi',
+'KSsnPC9zbWFsbD48L2Rpdj4nKS5qb2luKCcnKTonPGRpdiBjbGFzcz0ibnRJIj5ObyBub3RpZmljYXRpb25zIHJpZ2h0IG5vdy48L2Rpdj4nKTsKfQpjb25zdCB0aWNr',
+'PSgpPT57dHJ5e2J1aWxkKCk7aWYoYm94LnN0eWxlLmRpc3BsYXk9PSdibG9jaycpe2NvbnN0IHQ9Ym94LnNjcm9sbFRvcDtkcmF3KCk7Ym94LnNjcm9sbFRvcD10fX1j',
+'YXRjaChlKXtjb25zb2xlLmVycm9yKGUpfX07CmIub25jbGljaz1lPT57ZS5zdG9wUHJvcGFnYXRpb24oKTtpZihib3guc3R5bGUuZGlzcGxheT09J2Jsb2NrJyl7Ym94',
+'LnN0eWxlLmRpc3BsYXk9J25vbmUnO3JldHVybn1idWlsZCgpO2RyYXcoKTtib3guc3R5bGUudG9wPSgkKCduYXYnKS5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS5ib3R0',
+'b20rNCkrJ3B4Jztib3guc3R5bGUuZGlzcGxheT0nYmxvY2snfTsKYm94Lm9uY2xpY2s9ZT0+e2Uuc3RvcFByb3BhZ2F0aW9uKCk7Y29uc3QgZWw9ZS50YXJnZXQuY2xv',
+'c2VzdCgnW2RhdGEtaV0nKTtpZighZWwpcmV0dXJuO2NvbnN0IHg9bGlzdFtlbC5kYXRhc2V0LmldO2JveC5zdHlsZS5kaXNwbGF5PSdub25lJztnbyg4KTsKY29uc3Qg',
+'cz0kKCdwYVMnKTtpZihzKXtzLnZhbHVlPXguc3R5bGU7cy5kaXNwYXRjaEV2ZW50KG5ldyBFdmVudCgnaW5wdXQnKSl9fTsKZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5l',
+'cignY2xpY2snLCgpPT57Ym94LnN0eWxlLmRpc3BsYXk9J25vbmUnfSk7CnNldEludGVydmFsKHRpY2ssNTAwMCk7CnNldEludGVydmFsKCgpPT57aWYoIXBhQnVzeSlw',
+'YUxvYWQoKS50aGVuKHRpY2spfSwzMDAwMDApOwp9KSgpOwo='
 ];
 try{
 var s=document.createElement('script');
